@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Photo Style Preview</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0f;
+      color: white;
+      font-family: sans-serif;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #6366f1;
+      margin-bottom: 8px;
+      font-size: 1.4rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.82rem;
+      margin-bottom: 50px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 30px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .card-label {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      color: #6366f1;
+      text-transform: uppercase;
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.2);
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    .card-desc {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .pick-btn {
+      padding: 8px 22px;
+      background: rgba(99,102,241,0.12);
+      border: 1px solid rgba(99,102,241,0.35);
+      color: #6366f1;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+    }
+
+    .pick-btn:hover {
+      background: rgba(99,102,241,0.25);
+      box-shadow: 0 0 16px rgba(99,102,241,0.3);
+    }
+
+    /* ===== SHARED PHOTO WRAP ===== */
+    .photo-wrap {
+      position: relative;
+      width: 220px;
+      height: 280px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .photo-wrap img {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: auto;
+      object-fit: contain;
+      object-position: bottom;
+      z-index: 2;
+      animation: breathe 5s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    /* ===========================
+       STYLE 1 — Purple Circle + Spinning Ring
+    =========================== */
+    .s1-shape {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 170px; height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%,
+        rgba(99,102,241,0.4), rgba(30,30,80,0.5));
+      border: 1.5px solid rgba(99,102,241,0.45);
+      box-shadow: 0 0 50px rgba(99,102,241,0.35),
+                  inset 0 0 40px rgba(99,102,241,0.15);
+      z-index: 1;
+    }
+
+    .s1-shape::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-top-color: rgba(99,102,241,0.7);
+      border-right-color: rgba(168,85,247,0.4);
+      animation: spin 6s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===========================
+       STYLE 2 — Cyan Circle + Spinning Ring
+    =========================== */
+    .s2-shape {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 170px; height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%,
+        rgba(0,180,220,0.35), rgba(0,50,80,0.5));
+      border: 1.5px solid rgba(0,200,255,0.4);
+      box-shadow: 0 0 50px rgba(0,200,255,0.3),
+                  inset 0 0 40px rgba(0,180,220,0.15);
+      z-index: 1;
+    }
+
+    .s2-shape::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-top-color: rgba(0,220,255,0.8);
+      border-right-color: rgba(0,150,200,0.4);
+      animation: spin 6s linear infinite;
+    }
+
+    /* ===========================
+       STYLE 3 — Purple Circle + Static Glow Border
+    =========================== */
+    .s3-shape {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 170px; height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%,
+        rgba(99,102,241,0.4), rgba(30,30,80,0.5));
+      border: 2px solid rgba(99,102,241,0.6);
+      box-shadow: 0 0 40px rgba(99,102,241,0.5),
+                  0 0 80px rgba(99,102,241,0.2),
+                  inset 0 0 40px rgba(99,102,241,0.1);
+      z-index: 1;
+      animation: glow-pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glow-pulse {
+      0%,100% { box-shadow: 0 0 30px rgba(99,102,241,0.4), inset 0 0 30px rgba(99,102,241,0.1); }
+      50%      { box-shadow: 0 0 60px rgba(99,102,241,0.7), inset 0 0 50px rgba(99,102,241,0.2); }
+    }
+
+    /* ===========================
+       STYLE 4 — Blob Shape + Purple
+    =========================== */
+    .s4-shape {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 175px; height: 190px;
+      background: radial-gradient(circle at 40% 40%,
+        rgba(99,102,241,0.4), rgba(30,30,80,0.5));
+      border: 1.5px solid rgba(99,102,241,0.35);
+      box-shadow: 0 0 50px rgba(99,102,241,0.3);
+      z-index: 1;
+      border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+      animation: blob-move 6s ease-in-out infinite;
+    }
+
+    @keyframes blob-move {
+      0%,100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+      33%      { border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%; }
+      66%      { border-radius: 55% 45% 60% 40% / 40% 55% 45% 60%; }
+    }
+
+    /* ===========================
+       STYLE 5 — Hexagon + Purple
+    =========================== */
+    .s5-shape {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 170px; height: 170px;
+      background: radial-gradient(circle at 40% 40%,
+        rgba(99,102,241,0.4), rgba(30,30,80,0.5));
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      box-shadow: 0 0 50px rgba(99,102,241,0.4);
+      z-index: 1;
+    }
+
+    .s5-outer {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 186px; height: 186px;
+      border: 1.5px solid rgba(99,102,241,0.4);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      z-index: 0;
+      animation: hex-spin 10s linear infinite;
+    }
+
+    @keyframes hex-spin {
+      to { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    /* ===========================
+       STYLE 6 — Half Circle at Bottom
+    =========================== */
+    .s6-shape {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px; height: 120px;
+      background: radial-gradient(ellipse at 50% 100%,
+        rgba(99,102,241,0.5), rgba(30,30,80,0.4));
+      border: 1.5px solid rgba(99,102,241,0.4);
+      border-bottom: none;
+      border-radius: 120px 120px 0 0;
+      box-shadow: 0 -20px 60px rgba(99,102,241,0.3),
+                  inset 0 -20px 40px rgba(99,102,241,0.1);
+      z-index: 1;
+    }
+
+    /* Ground glow for all */
+    .ground-glow {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px; height: 16px;
+      background: radial-gradient(ellipse,
+        rgba(99,102,241,0.5) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(6px);
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Photo Style Preview</h1>
+  <p class="subtitle">See all styles with your actual photo — pick your favourite</p>
+
+  <div class="grid">
+
+    <!-- Style 1 -->
+    <div class="card">
+      <span class="card-label">Style 1 — Purple Circle + Spin</span>
+      <div class="photo-wrap">
+        <div class="s1-shape"></div>
+        <div class="ground-glow"></div>
+        <img src="assets/profile-cutout.png" alt="Anisha"/>
+      </div>
+      <p class="card-desc">Purple glowing circle with a spinning ring border. Classic and elegant.</p>
+      <button class="pick-btn">Pick This</button>
+    </div>
+
+    <!-- Style 2 -->
+    <div class="card">
+      <span class="card-label">Style 2 — Cyan Circle + Spin</span>
+      <div class="photo-wrap">
+        <div class="s2-shape"></div>
+        <div class="ground-glow"></div>
+        <img src="assets/profile-cutout.png" alt="Anisha"/>
+      </div>
+      <p class="card-desc">Cyan/blue glowing circle. Like the reference image. Cool and techy.</p>
+      <button class="pick-btn">Pick This</button>
+    </div>
+
+    <!-- Style 3 -->
+    <div class="card">
+      <span class="card-label">Style 3 — Purple + Pulse Glow</span>
+      <div class="photo-wrap">
+        <div class="s3-shape"></div>
+        <div class="ground-glow"></div>
+        <img src="assets/profile-cutout.png" alt="Anisha"/>
+      </div>
+      <p class="card-desc">Purple circle with a breathing pulsing glow. No spinning ring, just pure glow.</p>
+      <button class="pick-btn">Pick This</button>
+    </div>
+
+    <!-- Style 4 -->
+    <div class="card">
+      <span class="card-label">Style 4 — Blob Shape</span>
+      <div class="photo-wrap">
+        <div class="s4-shape"></div>
+        <div class="ground-glow"></div>
+        <img src="assets/profile-cutout.png" alt="Anisha"/>
+      </div>
+      <p class="card-desc">Organic morphing blob shape. Unique, modern, and alive.</p>
+      <button class="pick-btn">Pick This</button>
+    </div>
+
+    <!-- Style 5 -->
+    <div class="card">
+      <span class="card-label">Style 5 — Hexagon</span>
+      <div class="photo-wrap">
+        <div class="s5-outer"></div>
+        <div class="s5-shape"></div>
+        <div class="ground-glow"></div>
+        <img src="assets/profile-cutout.png" alt="Anisha"/>
+      </div>
+      <p class="card-desc">Geometric hexagon with a slow rotating outline. Techy and sharp.</p>
+      <button class="pick-btn">Pick This</button>
+    </div>
+
+    <!-- Style 6 -->
+    <div class="card">
+      <span class="card-label">Style 6 — Half Circle Base</span>
+      <div class="photo-wrap">
+        <div class="s6-shape"></div>
+        <div class="ground-glow"></div>
+        <img src="assets/profile-cutout.png" alt="Anisha"/>
+      </div>
+      <p class="card-desc">Half circle rising from the bottom. Person stands on top of it dramatically.</p>
+      <button class="pick-btn">Pick This</button>
+    </div>
+
+  </div>
+
+</body>
+</html>
