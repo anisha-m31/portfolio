@@ -6,13 +6,12 @@
 
 const profile = {
   name: "Anisha Mattikalli",
-  role: "CSE · GIT",
+  role: "COMPUTER SCIENCE ENGINEERING",
 
   // Contact
   phone: "+919380494175",
   email: "anishamattikalli@gmail.com",
   website: "https://anisha-mattikalli.vercel.app/",
-  resume: "",             // e.g. "https://drive.google.com/your-cv-link"
 
   // Socials — full URLs
   whatsapp: "https://wa.me/919380494175",
@@ -52,8 +51,6 @@ function wireLinks() {
   setLink("social-linkedin", profile.linkedin);
 
   setLink("btn-website", profile.website);
-  // btn-resume: link will be added later via profile.resume
-  if (profile.resume) setLink("btn-resume", profile.resume);
 }
 
 function showToast(msg) {
