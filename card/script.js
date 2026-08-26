@@ -6,7 +6,7 @@
 
 const profile = {
   name: "Anisha Mattikalli",
-  role: "Computer Science Student at GIT",
+  role: "CSE · GIT",
 
   // Contact
   phone: "+919380494175",
